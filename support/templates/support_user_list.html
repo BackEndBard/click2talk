@@ -1,0 +1,42 @@
+<!--Table ke liye-->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Support Workers</title>
+</head>
+<body style="font-family: Arial, sans-serif; margin: 40px;">
+
+    <h2>Support Workers</h2>
+    
+    <a href="{% url 'add_support_user' %}">
+        <button style="background-color: #6f42c1; color: white; padding: 8px 15px; border: none; cursor: pointer; margin-bottom: 20px;">Add Worker</button>
+    </a>
+
+    <table border="1" style="border-collapse: collapse; width: 60%; text-align: left;">
+        <thead style="background-color: #f2f2f2;">
+            <tr>
+                <th style="padding: 10px;">S. No.</th>
+                <th style="padding: 10px;">First Name</th>
+                <th style="padding: 10px;">Last Name</th>
+                <th style="padding: 10px;">Email</th>
+                <th style="padding: 10px;">Phone</th>
+            </tr>
+        </thead>
+        <tbody>
+    {% for worker in workers %}
+    <tr>
+        <td>{{ forloop.counter }}</td> <td>{{ worker.first_name }}</td>
+        <td>{{ worker.last_name }}</td>
+        <td>{{ worker.email }}</td>
+        <td>{{ worker.phone }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="5" style="padding: 10px; text-align: center;">Add worker!</td>
+    </tr>
+    {% endfor %}
+</tbody>
+    </table>
+
+</body>
+</html>
