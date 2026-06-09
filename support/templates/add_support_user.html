@@ -6,29 +6,27 @@
 </head>
 <body style="font-family: Arial, sans-serif; margin: 40px;">
 
-    <h2>Add Support User</h2>
+    <h2>{% if is_edit %} Edit Support Worker {% else %} Add Support Worker {% endif %}</h2>
+
+<form method="POST">
+    {% csrf_token %}
     
-    <form method="POST" action="{% url 'add_support_user' %}" style="width: 300px;">
-    {% csrf_token %} <p>
-        <label>First Name:</label><br>
-        <input type="text" name="first_name" required style="width: 100%; padding: 5px;">
-    </p>
-        <p>
-            <label>Last Name:</label><br>
-            <input type="text" name="last_name" required style="width: 100%; padding: 5px;">
-        </p>
-        <p>
-            <label>Email Address:</label><br>
-            <input type="email" name="email" required style="width: 100%; padding: 5px;">
-        </p>
-        <p>
-            <label>Phone Number:</label><br>
-            <input type="text" name="phone" required style="width: 100%; padding: 5px;">
-        </p>
-        
-        <button type="submit" style="background-color: #6f42c1; color: white; padding: 8px 15px; border: none; cursor: pointer;">Submit</button>
-        <a href="{% url 'support_user_list' %}"><button type="button" style="padding: 8px 15px;">Cancel</button></a>
-    </form>
+    <label>First Name:</label>
+    <input type="text" name="first_name" value="{% if worker %}{{ worker.first_name }}{% endif %}" required><br><br>
+
+    <label>Last Name:</label>
+    <input type="text" name="last_name" value="{% if worker %}{{ worker.last_name }}{% endif %}" required><br><br>
+
+    <label>Email:</label>
+    <input type="email" name="email" value="{% if worker %}{{ worker.email }}{% endif %}" required><br><br>
+
+    <label>Phone:</label>
+    <input type="text" name="phone" value="{% if worker %}{{ worker.phone }}{% endif %}" required><br><br>
+
+    <button type="submit">
+        {% if is_edit %} Update Worker {% else %} Add Worker {% endif %}
+    </button>
+</form>
 
 </body>
 </html>

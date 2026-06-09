@@ -23,4 +23,6 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.add_support_user, name='add_support_user'),     
     path('list/', views.support_user_list, name='support_user_list'), 
+    # Edit ke liye url (isme <int:pk> ka matlab hai worker ki ID)
+    path('edit/<int:pk>/', views.edit_support_user, name='edit_support_user'),
 ]
